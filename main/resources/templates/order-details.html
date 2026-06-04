@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали заказа</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .drink-info {
+            display: none;
+            margin-top: 10px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+        }
+        .drink-info.show {
+            display: block;
+        }
+        .milk-info {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #fffaf0;
+            border-left: 4px solid #ed8936;
+            border-radius: 3px;
+        }
+        .milk-info.show {
+            display: block;
+        }
+        .cup-info {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            border-radius: 3px;
+        }
+        .cup-info.show {
+            display: block;
+        }
+        .btn-info {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+        .btn-info:hover {
+            background: #3182ce;
+        }
+        .btn-milk {
+            background: #ed8936;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+        .btn-milk:hover {
+            background: #dd6b20;
+        }
+        .btn-cup {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+        .btn-cup:hover {
+            background: #38a169;
+        }
+        .button-group {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+    <script>
+        function toggleInfo(drinkId) {
+            var infoBlock = document.getElementById('info-' + drinkId);
+            if (infoBlock.classList.contains('show')) {
+                infoBlock.classList.remove('show');
+            } else {
+                infoBlock.classList.add('show');
+            }
+        }
+        
+        function toggleMilk(drinkId) {
+            var milkBlock = document.getElementById('milk-' + drinkId);
+            if (milkBlock.classList.contains('show')) {
+                milkBlock.classList.remove('show');
+            } else {
+                milkBlock.classList.add('show');
+            }
+        }
+        
+        function toggleCup(drinkId) {
+            var cupBlock = document.getElementById('cup-' + drinkId);
+            if (cupBlock.classList.contains('show')) {
+                cupBlock.classList.remove('show');
+            } else {
+                cupBlock.classList.add('show');
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Детали заказа N <span th:text="${order.id}"></span></h1>
+        
+        <div class="shop-card">
+            <p><strong>Клиент:</strong> <span th:text="${order.customerName}"></span></p>
+            <!-- ВЫЗОВ МЕТОДА: order.getFormattedOrderTime() -->
+            <p><strong>Время:</strong> <span th:text="${order.getFormattedOrderTime()}"></span></p>
+            <p><strong>Комментарий:</strong> <span th:text="${order.comment} ?: '-'"></span></p>
+            <!-- ВЫЗОВ МЕТОДА: order.getDrinkCount() -->
+            <p><strong>Количество напитков:</strong> <span th:text="${order.getDrinkCount()}"></span></p>
+            <!-- ВЫЗОВ МЕТОДА: order.getTotalPrice() -->
+            <p><strong>Сумма заказа:</strong> <span th:text="${order.getTotalPrice()}"></span> руб.</p>
+        </div>
+        
+        <h2>Напитки в заказе</h2>
+        
+        <div th:if="${order.drinks == null or order.drinks.isEmpty()}">
+            <p>В этом заказе нет напитков.</p>
+        </div>
+        
+        <div th:each="drink : ${order.drinks}" class="drink-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>
+                    <span th:text="${drink.type == 'coffee' ? 'Кофе' : 'Чай'}"></span>
+                    <span style="font-weight: normal; font-size: 14px; margin-left: 10px;">
+                        (Размер: <span th:text="${drink.size}"></span>, 
+                        Температура: <span th:text="${drink.temperature}"></span>)
+                    </span> 
+                </h3>
+                <div class="button-group">
+                    <button class="btn-info" th:attr="onclick='toggleInfo(' + ${drink.id} + ')'">
+                        getInfo()
+                    </button>
+                    <button class="btn-milk" th:attr="onclick='toggleMilk(' + ${drink.id} + ')'"
+                            th:text="${drink.type == 'coffee' ? 'prepareMilk()' : 'addMilk()'}">
+                    </button>
+                    <button class="btn-cup" th:attr="onclick='toggleCup(' + ${drink.id} + ')'">
+                        getCupType()
+                    </button>
+                </div>
+            </div>
+            
+            <!-- drink.getInfo() -->
+            <div th:attr="id='info-' + ${drink.id}" class="drink-info">
+                <strong>Результат метода getInfo():</strong>
+                <pre th:text="${drink.getInfo()}" style="margin: 5px 0 0 0;"></pre>
+            </div>
+            
+            <!--  drink.prepareMilk()-->
+            <div th:attr="id='milk-' + ${drink.id}" class="milk-info">
+                <strong th:text="${drink.type == 'coffee' ? 'Результат метода prepareMilk():' : 'Результат метода addMilk():'}"></strong>
+                <!-- ПРЯМОЙ ВЫЗОВ МЕТОДА В ЗАВИСИМОСТИ ОТ ТИПА НАПИТКА -->
+                <p style="margin: 5px 0 0 0;" 
+                   th:if="${drink.type == 'coffee'}" 
+                   th:text="${drink.prepareMilk()}"></p>
+                <p style="margin: 5px 0 0 0;" 
+                   th:if="${drink.type == 'tea'}" 
+                   th:text="${drink.addMilk()}"></p>
+            </div>
+            
+            <!-- drink.getCupType() -->
+            <div th:attr="id='cup-' + ${drink.id}" class="cup-info">
+                <strong>Результат метода getCupType():</strong>
+                <p style="margin: 5px 0 0 0;" th:text="${drink.getCupType()}"></p>
+            </div>
+        </div>
+        
+        <br>
+        <a href="/orders" class="btn btn-secondary">Назад к списку заказов</a>
+        <a href="/" class="btn btn-primary">На главную</a>
+    </div>
+</body>
+</html>

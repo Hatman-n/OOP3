@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Управление заказами</h1>
+        <div th:if="${message}" class="alert success" th:text="${message}"></div>
+        
+        <div class="menu">
+            <a href="/" class="btn btn-secondary">Назад к напиткам</a>
+        </div>
+        
+        <div class="shop-card">
+            <h3>Новый заказ</h3>
+            <form action="/order/create" method="post">
+                <input type="text" name="customerName" placeholder="Имя клиента" required style="padding: 8px; width: 200px;">
+                <input type="text" name="comment" placeholder="Комментарий" style="padding: 8px; width: 250px;">
+                <button type="submit" class="btn btn-success">Создать заказ</button>
+            </form>
+        </div>
+        
+        <h2>Список заказов</h2>
+        
+        <div th:if="${orders == null or orders.isEmpty()}">
+            <p>Нет заказов. Создайте первый заказ.</p>
+        </div>
+        
+        <div th:each="order : ${orders}" class="order-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Заказ N <span th:text="${order.id}"></span> - <span th:text="${order.customerName}"></span></h3>
+                <div>
+                    <a th:href="@{/order/{id}(id=${order.id})}" class="btn-small">Просмотр</a>
+                    <a th:href="@{/order/delete/{id}(id=${order.id})}" class="btn-small btn-danger" onclick="return confirm('Удалить заказ?')">Удалить</a>
+                </div>
+            </div>
+            <p>Время: <span th:text="${order.getFormattedOrderTime()}"></span></p>
+            <p>Комментарий: <span th:text="${order.comment} ?: '-'"></span></p>
+            <p>Напитков: <span th:text="${order.getDrinkCount()}"></span> | Сумма: <span th:text="${order.getTotalPrice()}"></span> руб.</p>
+            
+            <table style="margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Тип</th>
+                        <th>Размер</th>
+                        <th>Температура</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="drink : ${order.drinks}">
+                        <td th:text="${drink.id}"></td>
+                        <td th:text="${drink.type == 'coffee' ? 'Кофе' : 'Чай'}"></td>
+                        <td th:text="${drink.size}"></td>
+                        <td th:text="${drink.temperature}"></td>
+                    </tr>
+                    <tr th:if="${order.drinks == null or order.drinks.isEmpty()}">
+                        <td colspan="4">Нет напитков в заказе</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <form th:action="@{/order/{orderId}/add/{drinkId}(orderId=${order.id}, drinkId=0)}" method="get" style="margin-top: 10px;">
+                <select name="drinkId" onchange="this.form.action = '/order/' + this.form.querySelector('input[name=orderId]').value + '/add/' + this.value">
+                    <option value="">Добавить напиток...</option>
+                    <option th:each="drink : ${allDrinks}" th:value="${drink.id}">
+                        <span th:text="${drink.id}"></span> - 
+                        <span th:text="${drink.type == 'coffee' ? 'Кофе' : 'Чай'}"></span>
+                        (<span th:text="${drink.size}"></span>, <span th:text="${drink.temperature}"></span>)
+                    </option>
+                </select>
+                <input type="hidden" name="orderId" th:value="${order.id}">
+                <button type="submit" class="btn-small">Добавить</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

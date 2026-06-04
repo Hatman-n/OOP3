@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Многоточие</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container" style="max-width: 1400px;">
+        <h1>Кофейня</h1>
+        <div th:if="${message}" class="alert success" th:text="${message}"></div>
+        <div class="menu">
+            <a href="/coffee/new" class="btn btn-primary">Новый кофе</a>
+            <a href="/tea/new" class="btn btn-success">Новый чай</a>
+             <a href="/orders" class="btn btn-secondary">Заказы</a>
+        </div>
+        <h2>Все напитки</h2>
+        <table style="font-size: 13px;">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Тип</th><th>Размер</th><th>Температура</th><th>Место</th>
+                    <th>Кружка</th><th>Молоко</th><th>Эспрессо</th><th>Сироп</th>
+                    <th>Тип чая</th><th>Крепость</th><th>Приготовление</th><th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="drink : ${drinks}">
+                    <td th:text="${drink.id}"></td>
+                    <td th:text="${drink.type == 'coffee' ? 'Кофе' : 'Чай'}"></td>
+                    <td>
+                        <span th:if="${drink.size == 'S'}">Маленький</span>
+                        <span th:if="${drink.size == 'M'}">Средний</span>
+                        <span th:if="${drink.size == 'L'}">Большой</span>
+                    </td>
+                    <td>
+                        <span th:if="${drink.temperature == 'hot'}">Горячий</span>
+                        <span th:if="${drink.temperature == 'warm'}">Тёплый</span>
+                        <span th:if="${drink.temperature == 'cold'}">Холодный</span>
+                    </td>
+                    <td>
+                        <span th:if="${drink.place == 'in_cafe'}">В кафе</span>
+                        <span th:if="${drink.place == 'to_go'}">С собой</span>
+                    </td>
+                    <td th:text="${drink.getCupType()}"></td>
+                    
+                    <td th:if="${drink.type == 'coffee'}" th:text="${drink.getMilkType() != 'none' ? drink.getMilkType() : 'Нет'}"></td>
+                    <td th:if="${drink.type == 'coffee'}" th:text="${drink.getEspressoType()}"></td>
+                    <td th:if="${drink.type == 'coffee'}" th:text="${drink.getSyrupType() != 'none' ? drink.getSyrupType() : 'Нет'}"></td>
+                    <td th:if="${drink.type == 'coffee'}">—</td>
+                    <td th:if="${drink.type == 'coffee'}">—</td>
+                    <td th:if="${drink.type == 'coffee'}" th:text="${drink.prepareMilk()}"></td>
+                    
+                    <td th:if="${drink.type == 'tea'}" th:text="${drink.getMilkType() != 'none' ? drink.getMilkType() : 'Нет'}"></td>
+                    <td th:if="${drink.type == 'tea'}">—</td>
+                    <td th:if="${drink.type == 'tea'}">—</td>
+                    <td th:if="${drink.type == 'tea'}" th:text="${drink.getTeaTypeName()}"></td>
+                    <td th:if="${drink.type == 'tea'}" th:text="${drink.getStrengthName()}"></td>
+                    <td th:if="${drink.type == 'tea'}" th:text="${drink.addMilk()}"></td>
+                    
+                    <td>
+                        <a th:if="${drink.type == 'coffee'}" th:href="@{/coffee/edit/{id}(id=${drink.id})}" class="btn-small">Изменить</a>
+                        <a th:if="${drink.type == 'tea'}" th:href="@{/tea/edit/{id}(id=${drink.id})}" class="btn-small">Изменить</a>
+                        <a th:if="${drink.type == 'coffee'}" th:href="@{/coffee/duplicate/{id}(id=${drink.id})}" class="btn-small" onclick="return confirm('Дублировать кофе?')">+</a>
+                        <a th:if="${drink.type == 'tea'}" th:href="@{/tea/duplicate/{id}(id=${drink.id})}" class="btn-small" onclick="return confirm('Дублировать чай?')">+</a>
+                        <a th:href="@{/drink/delete/{id}(id=${drink.id})}" class="btn-small btn-danger" onclick="return confirm('Удалить?')">-</a>
+                        
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

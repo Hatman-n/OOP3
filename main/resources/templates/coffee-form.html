@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Редактирование кофе' : 'Новый кофе'">Кофе</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${isEdit} ? 'Редактирование кофе' : 'Новый кофе'"></h1>
+        <form action="/coffee/save" method="post">
+            <input type="hidden" name="id" th:value="${coffee.id}">
+            
+            <div class="form-group">
+                <label>Размер:</label>
+                <select name="size">
+                    <option value="S" th:selected="${coffee.size == 'S'}">S</option>
+                    <option value="M" th:selected="${coffee.size == 'M'}">M</option>
+                    <option value="L" th:selected="${coffee.size == 'L'}">L</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Температура:</label>
+                <select name="temperature">
+                    <option value="hot" th:selected="${coffee.temperature == 'hot'}">Горячий</option>
+                    <option value="warm" th:selected="${coffee.temperature == 'warm'}">Тёплый</option>
+                    <option value="cold" th:selected="${coffee.temperature == 'cold'}">Холодный</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Место:</label>
+                <select name="place">
+                    <option value="in_cafe" th:selected="${coffee.place == 'in_cafe'}">В кафе</option>
+                    <option value="to_go" th:selected="${coffee.place == 'to_go'}">С собой</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Молоко:</label>
+                <select name="milkId" required>
+                    <option th:each="m : ${milks}" th:value="${m.id}" 
+                            th:text="${m.name}" 
+                            th:selected="${coffee.milk != null && coffee.milk.id == m.id}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Эспрессо:</label>
+                <select name="espressoId" required>
+                    <option th:each="e : ${espressos}" th:value="${e.id}" 
+                            th:text="${e.name}"
+                            th:selected="${coffee.espresso != null && coffee.espresso.id == e.id}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Сироп:</label>
+                <select name="syrupId">
+                    <option value="">Без сиропа</option>
+                    <option th:each="s : ${syrups}" th:value="${s.id}" 
+                            th:text="${s.name}"
+                            th:selected="${coffee.syrup != null && coffee.syrup.id == s.id}"></option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Сохранить</button>
+            <a href="/" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>

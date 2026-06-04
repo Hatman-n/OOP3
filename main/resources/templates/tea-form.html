@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Редактирование чая' : 'Новый чай'">Чай</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${isEdit} ? 'Редактирование чая' : 'Новый чай'"></h1>
+        <form action="/tea/save" method="post">
+            <input type="hidden" name="id" th:value="${tea.id}">
+            
+            <div class="form-group">
+                <label>Размер:</label>
+                <select name="size">
+                    <option value="S" th:selected="${tea.size == 'S'}">S</option>
+                    <option value="M" th:selected="${tea.size == 'M'}">M</option>
+                    <option value="L" th:selected="${tea.size == 'L'}">L</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Температура:</label>
+                <select name="temperature">
+                    <option value="hot" th:selected="${tea.temperature == 'hot'}">Горячий</option>
+                    <option value="warm" th:selected="${tea.temperature == 'warm'}">Тёплый</option>
+                    <option value="cold" th:selected="${tea.temperature == 'cold'}">Холодный</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Место:</label>
+                <select name="place">
+                    <option value="in_cafe" th:selected="${tea.place == 'in_cafe'}">В кафе</option>
+                    <option value="to_go" th:selected="${tea.place == 'to_go'}">С собой</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Тип чая:</label>
+                <select name="teaTypeId" required>
+                    <option th:each="t : ${teaTypes}" th:value="${t.id}" 
+                            th:text="${t.name}"
+                            th:selected="${tea.teaType != null && tea.teaType.id == t.id}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Молоко:</label>
+                <select name="milkId">
+                    <option value="">Без молока</option>
+                    <option th:each="m : ${milks}" th:value="${m.id}" 
+                            th:text="${m.name}"
+                            th:selected="${tea.milk != null && tea.milk.id == m.id}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Крепость:</label>
+                <select name="strengthId" required>
+                    <option th:each="s : ${strengths}" th:value="${s.id}" 
+                            th:text="${s.name}"
+                            th:selected="${tea.strength != null && tea.strength.id == s.id}"></option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Сохранить</button>
+            <a href="/" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>

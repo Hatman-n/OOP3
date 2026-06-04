@@ -1,0 +1,106 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#8d8681,#2a1a10);min-height:100vh;padding:20px}
+.container{max-width:1200px;margin:0 auto;background:#fff;border-radius:10px;padding:30px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+h1{color:#6c0000;margin-bottom:20px;border-bottom:3px solid #fffaf0;padding-bottom:10px}
+h2{color:#6c0000;margin:25px 0 15px}
+.menu{display:flex;gap:15px;margin:20px 0}
+.btn{display:inline-block;padding:10px 20px;border:none;border-radius:5px;text-decoration:none;font-weight:700;cursor:pointer;transition:all 0.3s}
+.btn-primary{background:#647575;color:#fff}
+.btn-success{background:#033919;color:#fff}
+.btn-secondary{background:#cbd5e0;color:#333}
+.btn-danger{background:#a50303;color:#fff}
+.btn-small{padding:5px 10px;background:#edf2f7;color:#333;border-radius:3px;text-decoration:none;margin:0 2px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0}
+th{background:#23283b;color:#fff}
+tr:hover{background:#f7fafc}
+.alert{padding:15px;border-radius:5px;margin:20px 0}
+.success{background:#50765c;color:#07311d}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:5px;font-weight:700;color:#4a5568}
+.form-group select{width:100%;padding:10px;border:2px solid #e2e8f0;border-radius:5px}
+.details{background:#f7fafc;padding:20px;border-radius:5px}
+.prepare-box{background:#fffaf0;padding:20px;border-left:4px solid #03315e}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+}
+
+th {
+    background: #56cac1;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+td {
+    max-width: 150px;
+    word-wrap: break-word;
+}
+
+.btn-small {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #edf2f7;
+    color: #333;
+    border-radius: 3px;
+    text-decoration: none;
+    margin: 2px;
+    font-size: 14px;
+}
+
+.btn-small:hover {
+    background: #e2e8f0;
+}
+.shop-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.shop-card h2 {
+    margin: 0 0 15px 0;
+    color: #2d3748;
+}
+
+.shop-card p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+.drink-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.drink-card h3 {
+    margin: 0 0 15px 0;
+    color: #2d3748;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.drink-card pre {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
